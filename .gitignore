@@ -1,0 +1,132 @@
+# ============================================================
+# Secrets — never commit
+# ============================================================
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+secrets.*
+
+# OAuth / Google credentials
+client_secret*.json
+client_secrets*.json
+credentials*.json
+token*.json
+*token.json
+*.oauth.json
+service-account*.json
+gcp-*.json
+.credentials/
+
+# Generic key material
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+*api-key*
+*apikey*
+*.secret
+
+# MCP authentication data
+.mcp-auth/
+.mcp/auth/
+mcp-auth*.json
+.claude/mcp-auth*
+*.mcp.local.json
+.mcp.json.bak-*
+
+# ============================================================
+# Runtime — installed per session, never committed
+# ============================================================
+.runtime/
+tools/youtube-research/*
+!tools/youtube-research/.gitkeep
+!tools/youtube-research/README.md
+tools/reference-repositories/*
+!tools/reference-repositories/.gitkeep
+!tools/reference-repositories/README.md
+
+# ============================================================
+# Caches
+# ============================================================
+cache/*
+!cache/.gitkeep
+!cache/README.md
+.cache/
+.npm/
+.pip-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# Environments and dependencies
+# ============================================================
+node_modules/
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+.tsbuildinfo
+*.tsbuildinfo
+
+# ============================================================
+# Private channel data
+# ============================================================
+# Analytics exports and provider reports may contain private channel data
+content/analytics/**/*.csv
+content/analytics/**/*.xlsx
+content/analytics/**/*.zip
+analytics-export*/
+provider-reports/
+youtube-reports/
+*-analytics-raw.*
+
+# ============================================================
+# Temporary PDF extraction artefacts
+# ============================================================
+knowledge/extracted/*.tmp
+knowledge/extracted/*.raw
+*.pdf.txt
+pdf-extract-tmp/
+
+# Canonical PDFs ARE tracked (they are the project's spine).
+# Any other stray PDF is not.
+*.pdf
+!knowledge/canonical/*.pdf
+
+# ============================================================
+# Logs
+# ============================================================
+*.log
+logs/
+.runtime/*.log
+session-start.log
+bootstrap.log
+
+# ============================================================
+# OS / editor noise
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# ============================================================
+# Claude Code local overrides
+# ============================================================
+.claude/settings.local.json
+.claude/*.local.json

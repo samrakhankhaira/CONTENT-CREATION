@@ -1,0 +1,11 @@
+{
+  "_comment": "Tavily remote MCP. OAuth-based: no credential is embedded here. Authentication is interactive via /mcp and has NOT been performed. Enable with ./scripts/enable-mcp.sh tavily",
+  "_activation_class": "B — after a concrete topic exists",
+  "_source": "https://github.com/tavily-ai/tavily-mcp (MIT), endpoint documented at https://docs.tavily.com",
+  "mcpServers": {
+    "tavily": {
+      "type": "http",
+      "url": "https://mcp.tavily.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "mcp__youtube-studio__youtube_upload_video",
+      "mcp__youtube-studio__youtube_update_video",
+      "mcp__youtube-studio__youtube_set_thumbnail",
+      "mcp__youtube-studio__youtube_delete_video",
+      "mcp__youtube-studio__youtube_post_comment",
+      "mcp__youtube-studio__youtube_reply_to_comment",
+      "mcp__youtube-studio__youtube_create_playlist",
+      "mcp__youtube-studio__youtube_add_to_playlist",
+      "mcp__youtube-studio__youtube_remove_from_playlist",
+      "mcp__youtube-studio__youtube_reporting_create_job",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/client_secret*.json)",
+      "Read(./**/credentials*.json)",
+      "Read(./**/token*.json)",
+      "Read(./.runtime/youtube-studio/config/**)",
+      "Bash(npm run install:claude*)",
+      "Bash(claude mcp add*)"
+    ],
+    "ask": [
+      "mcp__youtube-studio__youtube_auth",
+      "mcp__trends__*",
+      "WebFetch",
+      "Bash(git push*)"
+    ]
+  },
+  "enableAllProjectMcpServers": false,
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "skill-creator@claude-plugins-official": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/scripts/session-start.sh",
+            "timeout": 180,
+            "statusMessage": "Preparing Talal Builds Halal Content OS..."
+          }
+        ]
+      },
+      {
+        "matcher": "resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/scripts/session-start.sh",
+            "timeout": 180,
+            "statusMessage": "Checking content OS toolchain..."
+          }
+        ]
+      }
+    ]
+  }
+}

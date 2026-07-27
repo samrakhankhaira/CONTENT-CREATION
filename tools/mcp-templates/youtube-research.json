@@ -1,0 +1,16 @@
+{
+  "_comment": "YouTube competitor-research MCP (read-only). Local stdio server built into .runtime/ by ./scripts/bootstrap-tools.sh. Requires YOUTUBE_API_KEY in the environment; the key is referenced by ${...} expansion and never stored here. Enable with ./scripts/enable-mcp.sh youtube-research",
+  "_activation_class": "B — after a concrete topic exists",
+  "_source": "https://github.com/wynandw87/claude-code-youtube-mcp @ 47efbaabeec54af3fa09a57dedb9e748b6ed987d",
+  "_license": "NO LICENSE FILE UPSTREAM — installed to the ignored runtime cache, never vendored",
+  "_write_capability": "none — all 15 tools are read-only",
+  "mcpServers": {
+    "youtube-research": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR}/.runtime/youtube-research/dist/index.js"],
+      "env": {
+        "YOUTUBE_API_KEY": "${YOUTUBE_API_KEY}"
+      }
+    }
+  }
+}

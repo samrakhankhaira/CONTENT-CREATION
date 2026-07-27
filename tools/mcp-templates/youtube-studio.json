@@ -1,0 +1,25 @@
+{
+  "_comment": "YouTube Studio analytics MCP. INTENTIONALLY DORMANT. Requires all six activation conditions plus Talal's explicit request. All write tools are permanently denied in .claude/settings.json. Enable with ./scripts/enable-mcp.sh youtube-studio",
+  "_activation_class": "C — only after the channel exists and has data, and only on explicit activation",
+  "_source": "https://github.com/pauling-ai/youtube-mcp-server @ af60f9b8d911fd15705c19a59d8eca2866b16c9e (MIT, youtube-studio-mcp 0.1.0)",
+  "_write_capability": "YES — 11 write tools exist upstream and are ALL denied at the permission layer",
+  "_activation_conditions": [
+    "The Talal Builds Halal channel exists",
+    "The correct owner Google account is available",
+    "OAuth credentials have been created",
+    "The required YouTube APIs are enabled",
+    "YOUTUBE_MCP_CLIENT_SECRET points at the credentials file",
+    "Talal explicitly asks to activate analytics"
+  ],
+  "mcpServers": {
+    "youtube-studio": {
+      "command": "${CLAUDE_PROJECT_DIR}/.runtime/youtube-studio/bin/youtube-studio-mcp",
+      "args": [],
+      "env": {
+        "YOUTUBE_MCP_CLIENT_SECRET": "${YOUTUBE_MCP_CLIENT_SECRET}",
+        "YOUTUBE_API_KEY": "${YOUTUBE_API_KEY}",
+        "YOUTUBE_MCP_CONFIG_DIR": "${CLAUDE_PROJECT_DIR}/.runtime/youtube-studio/config"
+      }
+    }
+  }
+}

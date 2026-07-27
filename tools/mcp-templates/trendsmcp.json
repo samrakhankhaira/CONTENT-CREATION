@@ -1,0 +1,15 @@
+{
+  "_comment": "TrendsMCP remote server. LIMITED FREE ALLOWANCE — enabling is NOT permission to call. Every call must pass the quota gate in workflow/api-budget-policy.md. Requires TRENDSMCP_API_KEY. Enable with ./scripts/enable-mcp.sh trends",
+  "_activation_class": "B — after a concrete topic, and only when trend validation is genuinely necessary",
+  "_source": "https://github.com/trendsmcp-ai/Trends-MCP (MIT), server.json version 1.0.6",
+  "_quota": "Free allowance is limited. Default posture is SKIP.",
+  "mcpServers": {
+    "trends": {
+      "type": "http",
+      "url": "https://api.trendsmcp.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TRENDSMCP_API_KEY}"
+      }
+    }
+  }
+}
